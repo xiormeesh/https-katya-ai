@@ -1,0 +1,486 @@
+/*
+	Aerial Static Site
+	Refactored from HTML5 UP's Aerial theme
+	Modern CSS implementation with performance optimizations
+*/
+
+/* CSS Custom Properties for responsive animation */
+:root {
+	--animation-duration: 60s;
+	--image-aspect-ratio: 1.97; /* bg.jpg aspect ratio: 1920/972 ≈ 1.97 */
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--animation-duration: 0s;
+	}
+	
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* Reset and base styles */
+html, body, div, span, h1, p, a, ul, li, header, footer, nav {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+header, footer, nav {
+	display: block;
+}
+
+*, *:before, *:after {
+	box-sizing: border-box;
+}
+
+/* Base typography and body styles */
+body, input, select, textarea {
+	color: #fff;
+	font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	font-size: 15pt;
+	font-weight: 300;
+	letter-spacing: -0.025em;
+	line-height: 1.75em;
+}
+
+body {
+	background: #3e3a47; /* Match background color to prevent white gaps */
+	overflow: hidden;
+}
+
+/* Loading state - prevents animation until fully loaded */
+body.loading * {
+	animation: none !important;
+}
+
+/* Link styles */
+a {
+	transition: border-color 0.2s ease-in-out;
+	border-bottom: dotted 1px;
+	color: inherit;
+	outline: 0;
+	text-decoration: none;
+}
+
+a:hover {
+	border-color: transparent;
+}
+
+/* Main wrapper with entrance animation */
+#wrapper {
+	height: 100vh;
+	left: 0;
+	opacity: 0;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	overflow: hidden; /* Ensure no content spills outside viewport */
+	animation: fadeInWrapper 3s forwards;
+}
+
+/* Background container with scrolling animation */
+#bg {
+	background: #3e3a47 url("images/bg.jpg") bottom left;
+	background-repeat: repeat-x;
+	background-size: 2250px auto;
+	height: 100vh; /* Use viewport height to ensure full coverage */
+	left: 0;
+	position: absolute;
+	top: 0;
+	width: 4500px; /* Double width to ensure seamless looping */
+	will-change: transform;
+	animation: backgroundScroll var(--animation-duration) linear infinite;
+}
+
+/* Disable animation when specified */
+#bg.no-scroll {
+	animation: none !important;
+}
+
+/* Overlay effects for visual depth and text readability */
+#overlay {
+	background-attachment: fixed, fixed;
+	background-image: url("images/overlay-pattern.png"), url("images/overlay.svg");
+	background-position: top left, center center;
+	background-repeat: repeat, no-repeat;
+	background-size: auto, cover;
+	height: 100%;
+	left: 0;
+	opacity: 0;
+	position: absolute;
+	top: 0;
+	width: 100%;
+	animation: fadeInOverlay 1.5s 1.5s forwards;
+}
+
+/* Main content container */
+#main {
+	height: 100%;
+	left: 0;
+	position: absolute;
+	text-align: center;
+	top: 0;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+/* Header with title and description */
+#header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	opacity: 0;
+	transform: translate3d(0, 1em, 0);
+	animation: fadeInSlideUp 1s 2.25s forwards;
+}
+
+#header h1 {
+	color: #fff;
+	font-size: 4.35em;
+	font-weight: 900;
+	letter-spacing: -0.035em;
+	line-height: 1em;
+	margin: 0 0 0.525em 0;
+	text-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
+}
+
+#header p {
+	color: #fff;
+	font-size: 1.25em;
+	font-weight: 300;
+	letter-spacing: -0.025em;
+	line-height: 1.5em;
+	margin-top: 1.5em;
+	text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Social media navigation */
+#header nav {
+	margin: 1.5em 0 0 0;
+}
+
+#header nav ul {
+	display: flex;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	gap: 1em;
+}
+
+#header nav ul li {
+	display: inline-block;
+	opacity: 0;
+	transform: translate3d(0, 1em, 0);
+	animation: fadeInSlideUp 0.5s ease-in-out forwards;
+}
+
+/* Staggered animation delays for social icons */
+#header nav ul li:nth-child(1) { animation-delay: 2.5s; }
+#header nav ul li:nth-child(2) { animation-delay: 2.75s; }
+#header nav ul li:nth-child(3) { animation-delay: 3s; }
+#header nav ul li:nth-child(4) { animation-delay: 3.25s; }
+#header nav ul li:nth-child(5) { animation-delay: 3.5s; }
+#header nav ul li:nth-child(6) { animation-delay: 3.75s; }
+
+/* Social media icon styles */
+#header nav ul li a {
+	border: 0;
+	box-shadow: inset 0 0 0 1px #fff;
+	border-radius: 100%;
+	color: #fff !important;
+	display: inline-block;
+	font-size: 1.25em;
+	height: 2.5em;
+	line-height: 2.5em;
+	text-align: center;
+	width: 2.5em;
+	transition: all 0.2s ease-in-out;
+	position: relative;
+}
+
+#header nav ul li a:hover {
+	background-color: rgba(255, 255, 255, 0.175);
+	color: #fff !important;
+}
+
+#header nav ul li a:active {
+	background-color: rgba(255, 255, 255, 0.35);
+	color: #fff !important;
+}
+
+/* Hide text labels, keep for accessibility */
+#header nav ul li a .label {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* Footer styles */
+#footer {
+	background-image: linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.5) 75%);
+	bottom: 0;
+	cursor: default;
+	height: 6em;
+	left: 0;
+	line-height: 8em;
+	position: absolute;
+	text-align: center;
+	width: 100%;
+}
+
+#footer .copyright {
+	color: #fff;
+	font-size: 0.9em;
+	opacity: 0.75;
+	text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Keyframe animations */
+
+/* Wrapper fade-in animation */
+@keyframes fadeInWrapper {
+	0% { opacity: 0; }
+	100% { opacity: 1; }
+}
+
+/* Background scrolling animation */
+@keyframes backgroundScroll {
+	0% { transform: translate3d(0, 0, 0); }
+	100% { transform: translate3d(-2250px, 0, 0); }
+}
+
+/* Overlay fade-in animation */
+@keyframes fadeInOverlay {
+	0% { opacity: 0; }
+	100% { opacity: 1; }
+}
+
+/* Content slide-up and fade-in animation */
+@keyframes fadeInSlideUp {
+	0% {
+		transform: translate3d(0, 1em, 0);
+		opacity: 0;
+	}
+	100% {
+		transform: translate3d(0, 0, 0);
+		opacity: 1;
+	}
+}
+
+/* Responsive Design - Modern Approach */
+
+/*
+  Modern scaling strategy:
+  - Desktop/Large screens: Use fixed pixel sizes (proven stable)
+  - Medium/Small screens: Use viewport-relative scaling to fill screen
+  - Portrait: Scale based on height (prevents letterboxing)
+  - Landscape: Scale based on width (maintains performance)
+*/
+
+/* Large screens */
+@media screen and (max-width: 1680px) {
+	#bg {
+		background-size: 1500px auto;
+		width: 3000px; /* Double the background-size for seamless loop */
+		height: 100vh; /* Ensure full viewport coverage */
+	}
+	
+	@keyframes backgroundScroll {
+		0% { transform: translate3d(0, 0, 0); }
+		100% { transform: translate3d(-1500px, 0, 0); }
+	}
+}
+
+/* Medium screens - Improved scaling */
+@media screen and (max-width: 1280px) and (min-width: 737px) {
+	#bg {
+		background-size: calc(100vh * var(--image-aspect-ratio)) auto;
+		width: calc(200vh * var(--image-aspect-ratio));
+		height: 100vh; /* Ensure full viewport coverage */
+	}
+	
+	@keyframes backgroundScroll {
+		0% { transform: translate3d(0, 0, 0); }
+		100% { transform: translate3d(calc(-100vh * var(--image-aspect-ratio)), 0, 0); }
+	}
+}
+
+/* Small screens - Modern responsive scaling */
+@media screen and (max-width: 736px) {
+	body, input, select, textarea {
+		font-size: 14pt;
+	}
+
+	#header h1 {
+		font-size: 2.5em;
+	}
+
+	#header p {
+		font-size: 1em;
+	}
+
+	#header nav ul {
+		gap: 0.75em;
+	}
+
+	#header nav ul li a {
+		font-size: 1em;
+		height: 2.25em;
+		line-height: 2.25em;
+		width: 2.25em;
+	}
+}
+
+/* Small screens - Portrait orientation: Scale to fill height */
+@media screen and (max-width: 736px) and (orientation: portrait) {
+	#bg {
+		/* Fallback for browsers without calc() support */
+		background-size: 300px auto;
+		width: 600px;
+		height: 100vh;
+		/* Modern viewport-relative scaling */
+		background-size: calc(100vh * var(--image-aspect-ratio)) auto;
+		width: calc(200vh * var(--image-aspect-ratio));
+	}
+	
+	@keyframes backgroundScroll {
+		0% { transform: translate3d(0, 0, 0); }
+		/* Fallback animation distance */
+		100% { transform: translate3d(-300px, 0, 0); }
+		/* Modern viewport-relative animation */
+		100% { transform: translate3d(calc(-100vh * var(--image-aspect-ratio)), 0, 0); }
+	}
+}
+
+/* Small screens - Landscape orientation: Scale to fill width */
+@media screen and (max-width: 736px) and (orientation: landscape) {
+	#bg {
+		/* Fallback for browsers without viewport units */
+		background-size: 750px auto;
+		width: 1500px;
+		height: 100vh;
+		/* Modern viewport-relative scaling */
+		background-size: 100vw auto;
+		width: 200vw;
+	}
+	
+	@keyframes backgroundScroll {
+		0% { transform: translate3d(0, 0, 0); }
+		/* Fallback animation distance */
+		100% { transform: translate3d(-750px, 0, 0); }
+		/* Modern viewport-relative animation */
+		100% { transform: translate3d(-100vw, 0, 0); }
+	}
+}
+
+/* Mobile screens - Typography and layout adjustments */
+@media screen and (max-width: 480px) {
+	#header h1 {
+		font-size: 1.75em;
+	}
+
+	#header nav ul {
+		gap: 0.5em;
+	}
+
+	#header nav ul li a {
+		font-size: 0.9em;
+		height: 2em;
+		line-height: 2em;
+		width: 2em;
+	}
+}
+
+/* Mobile screens - Portrait orientation: Scale to fill height */
+@media screen and (max-width: 480px) and (orientation: portrait) {
+	#bg {
+		/* Fallback for browsers without calc() support */
+		background-size: 412.5px auto;
+		width: 825px;
+		height: 100vh;
+		/* Modern viewport-relative scaling */
+		background-size: calc(100vh * var(--image-aspect-ratio)) auto;
+		width: calc(200vh * var(--image-aspect-ratio));
+	}
+	
+	@keyframes backgroundScroll {
+		0% { transform: translate3d(0, 0, 0); }
+		/* Fallback animation distance */
+		100% { transform: translate3d(-412.5px, 0, 0); }
+		/* Modern viewport-relative animation */
+		100% { transform: translate3d(calc(-100vh * var(--image-aspect-ratio)), 0, 0); }
+	}
+}
+
+/* Mobile screens - Landscape orientation: Scale to fill width */
+@media screen and (max-width: 480px) and (orientation: landscape) {
+	#bg {
+		/* Fallback for browsers without viewport units */
+		background-size: 480px auto;
+		width: 960px;
+		height: 100vh;
+		/* Modern viewport-relative scaling */
+		background-size: 100vw auto;
+		width: 200vw;
+	}
+	
+	@keyframes backgroundScroll {
+		0% { transform: translate3d(0, 0, 0); }
+		/* Fallback animation distance */
+		100% { transform: translate3d(-480px, 0, 0); }
+		/* Modern viewport-relative animation */
+		100% { transform: translate3d(-100vw, 0, 0); }
+	}
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+	#header h1,
+	#header p,
+	#footer .copyright {
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+	}
+	
+	#header nav ul li a {
+		box-shadow: inset 0 0 0 2px #fff;
+	}
+}
+
+/* Focus styles for accessibility */
+#header nav ul li a:focus {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+	#bg,
+	#overlay {
+		display: none;
+	}
+	
+	body {
+		background: #fff;
+		color: #000;
+	}
+	
+	#header h1,
+	#header p,
+	#footer .copyright {
+		color: #000;
+		text-shadow: none;
+	}
+}
